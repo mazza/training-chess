@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14110e;
+  --color-bg-raised: #1e1914;
+  --color-surface: #282119;
+  --color-surface-2: #342a20;
+  --color-fg: #f6f0e6;
+  --color-muted: #b3a79a;
+  --color-brass: #d4b072;
+  --color-brass-deep: #b8924e;
+  --color-line: #3d342b;
+  --color-light-sq: #f0d9b5;
+  --color-dark-sq: #b58863;
+  --color-ivory: #f7f3ea;
+  --color-ink: #1a140f;
+  --color-danger: #e15a4a;
+  --color-frame: #4a301c;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1;
+}
+
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+}
+
+.safe-pad {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.board-frame {
+  background: var(--color-frame);
+  border-radius: 1rem;
+  padding: 0.7rem 0.7rem 0.85rem;
+  box-shadow:
+    0 16px 40px rgb(0 0 0 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+.board-touch {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sq-selected {
+  box-shadow: inset 0 0 0 3px var(--color-brass);
+}
+
+.sq-check {
+  background: radial-gradient(circle, var(--color-danger) 0%, transparent 68%);
+  opacity: 0.85;
+}
+
+.piece-shadow {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));
+}
+
+@keyframes piece-in {
+  from {
+    transform: scale(0.82);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.piece-pop {
+  animation: piece-in 160ms ease-out;
+}
+
+@keyframes think {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.thinking-dot {
+  animation: think 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-pop,
+  .thinking-dot {
+    animation: none;
+  }
+}

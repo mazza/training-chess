@@ -1,0 +1,79 @@
+Training Chess
+Copyright of the original game, where it exists: Daniel de Mazza C. Mendes, 2026.
+
+This repository is not one license. Read this file before copying the code
+or the website.
+
+1. Original game — CC0 1.0 Universal
+-------------------------------------
+The game we wrote is dedicated to the public domain under CC0 1.0, to the
+extent the author owns it. That covers the teaching engine (levels 1–6),
+the board and pieces interface, the translations, the sounds, and the
+rules of this trainer.
+
+The legal text is in LICENSES/CC0-1.0.txt.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You may copy, change, and ship those files for any purpose, including a
+closed-source program. No attribution is required. Attribution is still
+appreciated.
+
+This dedication does not apply to the components below, and it does not
+relicense them.
+
+2. Stockfish — GNU GPL version 3 only
+-------------------------------------
+Levels 7 (Tournament) and 8 (Master) play with Stockfish
+19, lite, single-threaded, in WebAssembly.
+
+- Engine: Stockfish, GPL-3.0
+  https://github.com/official-stockfish/Stockfish
+- Browser build: stockfish.js 19.0.2 by Nathan Rugg, also GPL-3.0
+  https://github.com/nmrugg/stockfish.js
+  npm package: stockfish@19.0.2
+
+The GPL text shipped with that build is third_party/stockfish/COPYING.txt
+(and LICENSES/GPL-3.0.txt, the same document). The site also serves it as
+COPYING.stockfish.txt.
+
+Stockfish stays GPL-3.0. Nothing in this repository, including the CC0
+dedication, changes that. Do not remove the license, the copyright notices,
+or the offer of source.
+
+3. The website you actually play — the combination is GPL-3.0
+--------------------------------------------------------------
+GitHub Pages publishes one program: our pages plus the Stockfish wasm.
+That combination is a work based on Stockfish and is distributed under
+the GNU GPL version 3. You may use, share, and modify the published site
+under the GPL. If you distribute a modified version of that combination,
+you must license your distribution under GPL-3.0 and provide the
+corresponding source.
+
+Corresponding source for a given Pages build:
+
+- this repository at the commit that produced the build
+- the lockfile pin stockfish@19.0.2
+- Stockfish's own source for the version that build embeds:
+  https://github.com/official-stockfish/Stockfish
+- the stockfish.js sources and release that produced the wasm:
+  https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2
+
+The wasm and the engine glue are not committed here. `npm ci` downloads
+the published GPL build. We do not vendor it, so the two licenses stay
+visually separate.
+
+You may still take only the CC0 files and use them without the GPL, as
+long as the program you ship does not include Stockfish. The moment you
+distribute those files together with Stockfish, GPL-3.0 applies to that
+distribution.
+
+4. Other pieces we do not own
+-----------------------------
+- chess.js 1.4.0 — BSD-2-Clause. Copyright Jeff Hlywa.
+  third_party/chess.js/LICENSE
+- Piece drawings — Meridian set by Martin Sedlák, public domain,
+  drawn from a 1952 newspaper. See the note at the top of
+  src/components/piece-art.ts.
+- Fraunces and Outfit — used from Google Fonts at runtime, not vendored.
+
+There is no warranty. The CC0 and GPL texts say so in their own words.
